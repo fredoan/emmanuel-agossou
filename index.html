@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmanuel Agossou — AI Researcher · PhD Candidate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --bg:     #070b1a;
+  --bg2:    #0c1228;
+  --bg3:    #111836;
+  --blue:   #4d8bff;
+  --cyan:   #00e5c8;
+  --purple: #8b5cf6;
+  --text:   #e2e8ff;
+  --muted:  #7a84a8;
+  --border: rgba(255,255,255,0.07);
+  --card:   rgba(255,255,255,0.04);
+  --glass:  rgba(255,255,255,0.06);
+}
+
+/* ===== RESET ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* ===== LANGUAGE ===== */
+html[data-lang="fr"] .en{display:none!important}
+html[data-lang="en"] .fr{display:none!important}
+
+/* ===== SCROLL PROGRESS ===== */
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:9999;width:0%;transition:width .1s}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:68px;padding:0 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(7,11,26,.88);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:all .3s;
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text);letter-spacing:.02em}
+.nav-logo span{color:var(--cyan)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{
+  font-size:.8rem;color:var(--muted);text-decoration:none;
+  letter-spacing:.06em;text-transform:uppercase;font-weight:500;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transition:transform .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.lang-btn{
+  background:var(--card);border:1px solid var(--border);
+  color:var(--muted);font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;
+  padding:6px 14px;border-radius:6px;cursor:pointer;transition:all .2s;letter-spacing:.06em;
+}
+.lang-btn:hover{background:var(--glass);color:var(--cyan);border-color:rgba(0,229,200,.3)}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* Mobile Drawer */
+.mobile-drawer{
+  position:fixed;top:68px;right:0;width:270px;height:calc(100vh - 68px);
+  background:#0c1228;border-left:1px solid var(--border);
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  z-index:99;padding:28px;display:flex;flex-direction:column;gap:4px;
+}
+.mobile-drawer.open{transform:translateX(0)}
+.mobile-drawer a{
+  font-size:.95rem;font-weight:500;color:var(--muted);
+  text-decoration:none;padding:12px 0;
+  border-bottom:1px solid var(--border);transition:color .2s;
+}
+.mobile-drawer a:hover{color:var(--cyan)}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:100px 60px 60px}
+
+.glow-blob{position:absolute;border-radius:50%;filter:blur(130px);opacity:.22;pointer-events:none}
+.glow-1{width:650px;height:650px;background:var(--blue);top:-200px;left:-80px;animation:floatG 9s ease-in-out infinite}
+.glow-2{width:500px;height:500px;background:var(--cyan);bottom:-80px;right:160px;animation:floatG 11s ease-in-out infinite reverse}
+.glow-3{width:350px;height:350px;background:var(--purple);top:45%;left:55%;animation:floatG 7s ease-in-out infinite 1.5s}
+@keyframes floatG{0%,100%{transform:translate(0,0)}50%{transform:translate(28px,18px)}}
+
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(77,139,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(77,139,255,.04) 1px,transparent 1px);
+  background-size:60px 60px;z-index:1;
+}
+
+.hero-content{position:relative;z-index:2;max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:center}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(77,139,255,.3);background:rgba(77,139,255,.08);
+  color:var(--blue);padding:7px 16px;border-radius:100px;
+  font-size:.75rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;
+  margin-bottom:28px;animation:fadeUp .8s ease both;
+}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,6vw,5.5rem);font-weight:800;line-height:1.02;
+  margin-bottom:16px;animation:fadeUp .8s ease .1s both;
+}
+.hero-name .accent{color:var(--cyan)}
+
+.hero-role{font-size:1.1rem;color:var(--muted);font-weight:300;margin-bottom:22px;animation:fadeUp .8s ease .2s both;min-height:28px}
+.hero-role .typed{color:var(--blue);font-weight:500}
+
+.hero-desc{font-size:.98rem;color:var(--muted);line-height:1.85;max-width:520px;margin-bottom:38px;animation:fadeUp .8s ease .3s both}
+
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s ease .4s both}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 28px;
+  border-radius:8px;font-size:.9rem;font-weight:600;text-decoration:none;
+  transition:all .25s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;
+}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#6baeff);color:#fff;box-shadow:0 4px 24px rgba(77,139,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(77,139,255,.5)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+
+.hero-flags{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px;animation:fadeUp .8s ease .5s both}
+.flag-pill{background:var(--card);border:1px solid var(--border);padding:5px 13px;border-radius:100px;font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+
+/* Hero right */
+.hero-right{animation:fadeUp .8s ease .3s both}
+.photo-wrap{position:relative;width:280px;height:280px;margin:0 auto}
+.photo-ring{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(77,139,255,.2);animation:spin 22s linear infinite}
+.photo-ring::before{content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:8px;height:8px;background:var(--cyan);border-radius:50%}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.hero-photo{width:280px;height:280px;border-radius:50%;object-fit:cover;border:3px solid var(--bg3);display:block;background:var(--bg3)}
+.hero-photo-fb{width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:none;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:#fff;letter-spacing:-2px}
+
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.55rem;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== SECTIONS ===== */
+.section-wrap{border-bottom:1px solid var(--border)}
+.section-wrap.alt{background:var(--bg2)}
+.section{padding:100px 60px;max-width:1100px;margin:0 auto}
+
+.section-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--cyan);font-weight:700;margin-bottom:12px;
+}
+.section-label::before{content:'';width:22px;height:1px;background:var(--cyan)}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.75rem);font-weight:800;color:var(--text);line-height:1.12;margin-bottom:52px}
+
+/* Reveal */
+.reveal,.tl-item,.skill-card,.pub-card,.blog-card{
+  opacity:0;transform:translateY(22px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.vis,.tl-item.vis,.skill-card.vis,.pub-card.vis,.blog-card.vis{opacity:1;transform:translateY(0)}
+.tl-item{transform:translateX(-20px)}
+.tl-item.vis{transform:translateX(0)}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.about-text{font-size:.98rem;color:var(--muted);line-height:1.9}
+.about-text p+p{margin-top:16px}
+.about-highlights{display:flex;flex-direction:column;gap:14px}
+.hl{
+  background:var(--card);border:1px solid var(--border);
+  border-left:3px solid var(--blue);border-radius:0 12px 12px 0;
+  padding:16px 20px;
+}
+.hl.c{border-left-color:var(--cyan)}
+.hl.p{border-left-color:var(--purple)}
+.hl-t{font-weight:600;font-size:.9rem;color:var(--text);margin-bottom:4px}
+.hl-d{font-size:.81rem;color:var(--muted)}
+
+/* ===== TIMELINE ===== */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,var(--blue),transparent)}
+.tl-item{position:relative;padding-bottom:42px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-42px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);transition:background .2s}
+.tl-item:hover .tl-dot{background:var(--blue)}
+.tl-year{font-size:.72rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.tl-role{font-family:'Syne',sans-serif;font-size:1.02rem;font-weight:700;color:var(--text);margin-bottom:5px}
+.tl-org{font-size:.87rem;color:var(--muted);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.tl-desc{font-size:.86rem;color:var(--muted);line-height:1.7}
+
+/* ===== SKILLS ===== */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:26px 22px;transition:all .3s;cursor:default;
+}
+.skill-card:hover{border-color:rgba(77,139,255,.3);background:rgba(77,139,255,.06);transform:translateY(-4px)}
+.skill-icon{font-size:1.8rem;margin-bottom:14px}
+.skill-name{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.skill-desc{font-size:.82rem;color:var(--muted);line-height:1.65}
+
+.tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px}
+.tech-tag{
+  background:var(--card);border:1px solid var(--border);
+  padding:6px 14px;border-radius:6px;font-size:.77rem;color:var(--muted);
+  font-weight:500;transition:all .2s;
+}
+.tech-tag:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* ===== PUBLICATIONS ===== */
+.pub-list{display:flex;flex-direction:column;gap:14px}
+.pub-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:26px 28px;transition:all .3s;
+}
+.pub-card:hover{border-color:rgba(77,139,255,.25);transform:translateX(5px);background:rgba(77,139,255,.04)}
+.pub-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.pub-year{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.06em;padding-top:3px}
+.pub-badges{display:flex;gap:7px;flex-wrap:wrap}
+.pub-badge{font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:5px;letter-spacing:.04em;text-transform:uppercase}
+.b-ieee{background:rgba(0,99,255,.14);color:#5b9dff;border:1px solid rgba(0,99,255,.2)}
+.b-acm{background:rgba(0,169,84,.12);color:#00c96a;border:1px solid rgba(0,169,84,.2)}
+.b-icpr{background:rgba(255,165,0,.12);color:#ffb347;border:1px solid rgba(255,165,0,.2)}
+.b-pre{background:rgba(150,150,150,.12);color:#aaa;border:1px solid rgba(150,150,150,.2)}
+.b-rev{background:rgba(139,92,246,.14);color:#a78bfa;border:1px solid rgba(139,92,246,.2)}
+.pub-title{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:700;color:var(--text);line-height:1.42;margin-bottom:8px}
+.pub-authors{font-size:.81rem;color:var(--muted);margin-bottom:7px}
+.pub-authors strong{color:var(--cyan)}
+.pub-venue{font-size:.81rem;color:var(--blue);font-style:italic}
+.pub-desc{font-size:.82rem;color:var(--muted);line-height:1.65;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+
+/* ===== GALLERY ===== */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.gallery-item{
+  position:relative;overflow:hidden;border-radius:14px;
+  aspect-ratio:4/3;cursor:pointer;background:var(--bg3);
+  border:1px solid var(--border);
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,11,26,.85) 0%,transparent 55%);
+  opacity:0;transition:opacity .3s;
+  display:flex;align-items:flex-end;padding:20px;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-caption{color:#fff;font-size:.85rem;font-weight:500}
+
+.lightbox{
+  position:fixed;inset:0;background:rgba(0,0,0,.96);
+  z-index:1000;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.lightbox.open{opacity:1;pointer-events:all}
+.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px}
+.lb-close{
+  position:absolute;top:24px;right:32px;font-size:2.2rem;color:#fff;
+  cursor:pointer;background:none;border:none;line-height:1;opacity:.7;transition:opacity .2s;
+}
+.lb-close:hover{opacity:1}
+
+/* ===== BLOG ===== */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.blog-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;transition:all .3s;display:flex;flex-direction:column;
+}
+.blog-card:hover{border-color:rgba(77,139,255,.3);transform:translateY(-6px)}
+.blog-header{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;position:relative;overflow:hidden}
+.bh1{background:linear-gradient(135deg,#1a2a5e,#0d3380)}
+.bh2{background:linear-gradient(135deg,#0d3a2e,#0a5044)}
+.bh3{background:linear-gradient(135deg,#2a1a3e,#4c0d7a)}
+.blog-body{padding:22px;flex:1;display:flex;flex-direction:column}
+.blog-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:9px}
+.blog-title{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;color:var(--text);line-height:1.42;margin-bottom:10px}
+.blog-excerpt{font-size:.81rem;color:var(--muted);line-height:1.65;flex:1}
+.blog-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.blog-date{font-size:.74rem;color:var(--muted)}
+.blog-more{font-size:.77rem;color:var(--blue);font-weight:600;text-decoration:none;display:flex;align-items:center;gap:4px;transition:gap .2s}
+.blog-more:hover{gap:8px}
+
+/* ===== CONTACT ===== */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:12px}
+.contact-item{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:18px 22px;display:flex;align-items:center;gap:16px;transition:border-color .2s;
+}
+.contact-item:hover{border-color:rgba(77,139,255,.3)}
+.ci-icon{width:44px;height:44px;background:rgba(77,139,255,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.ci-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.ci-val{font-size:.88rem;font-weight:500;color:var(--text)}
+
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px}
+.form-title{font-family:'Syne',sans-serif;font-size:1.08rem;font-weight:700;color:var(--text);margin-bottom:24px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px;font-weight:600}
+.fg input,.fg textarea{
+  width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);
+  padding:12px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.88rem;
+  transition:border-color .2s;outline:none;resize:vertical;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--blue)}
+.fg textarea{min-height:100px}
+.form-submit{
+  width:100%;padding:13px;background:linear-gradient(135deg,var(--blue),#6baeff);
+  color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;
+  font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(77,139,255,.4)}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:40px 60px;display:flex;align-items:center;justify-content:space-between;
+}
+.footer-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem}
+.footer-name span{color:var(--cyan)}
+.footer-sub{font-size:.78rem;color:var(--muted);margin-top:4px}
+.footer-r{font-size:.78rem;color:var(--muted);text-align:right}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:960px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:90px 24px 60px}
+  .hero-content{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .section{padding:70px 24px}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .contact-layout{grid-template-columns:1fr}
+  footer{padding:32px 24px;flex-direction:column;gap:16px;text-align:center}
+  .footer-r{text-align:center}
+}
+@media(max-width:600px){
+  .skills-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .hero-name{font-size:2.8rem}
+  .hero-flags{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Progress -->
+<div id="progress"></div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">&times;</button>
+  <img id="lbImg" src="" alt="Gallery">
+</div>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#about"        onclick="closeMobile()"><span class="fr">À Propos</span><span class="en">About</span></a>
+  <a href="#parcours"     onclick="closeMobile()"><span class="fr">Parcours</span><span class="en">Journey</span></a>
+  <a href="#expertise"    onclick="closeMobile()">Expertise</a>
+  <a href="#publications" onclick="closeMobile()">Publications</a>
+  <a href="#galerie"      onclick="closeMobile()"><span class="fr">Galerie</span><span class="en">Gallery</span></a>
+  <a href="#blog"         onclick="closeMobile()">Blog</a>
+  <a href="#contact"      onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Emmanuel <span>Agossou</span></div>
+  <ul class="nav-links">
+    <li><a href="#about"><span class="fr">À Propos</span><span class="en">About</span></a></li>
+    <li><a href="#parcours"><span class="fr">Parcours</span><span class="en">Journey</span></a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#galerie"><span class="fr">Galerie</span><span class="en">Gallery</span></a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="about">
+  <div class="glow-blob glow-1"></div>
+  <div class="glow-blob glow-2"></div>
+  <div class="glow-blob glow-3"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">
+        <span class="fr">Doctorant · IA & Imagerie Médicale</span>
+        <span class="en">PhD Candidate · AI & Medical Imaging</span>
+      </div>
+      <h1 class="hero-name">Emmanuel<br><span class="accent">Agossou</span></h1>
+      <p class="hero-role">
+        <span class="fr">Chercheur en </span><span class="en">Researcher in </span>
+        <span class="typed" id="typedText"></span><span class="typed" style="border-right:2px solid var(--blue);animation:blink 1s step-end infinite;margin-left:1px">&nbsp;</span>
+      </p>
+      <p class="hero-desc fr">
+        Ingénieur informaticien béninois et chercheur en Deep Learning appliqué à l'imagerie médicale.
+        Actuellement doctorant au ColourLab de la NTNU (Norvège), il développe des modèles semi-supervisés
+        pour la détection automatique de pathologies en endoscopie capsulaire.
+      </p>
+      <p class="hero-desc en">
+        Beninese computer engineer and deep learning researcher specializing in medical imaging.
+        Currently a PhD candidate at NTNU's ColourLab (Norway), developing semi-supervised models
+        for automatic pathology detection in wireless capsule endoscopy.
+      </p>
+      <div class="hero-actions">
+        <a href="#publications" class="btn btn-primary">
+          <span class="fr">Voir mes Publications</span><span class="en">View Publications</span> →
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          <span class="fr">Me Contacter</span><span class="en">Contact Me</span>
+        </a>
+      </div>
+      <div class="hero-flags">
+        <div class="flag-pill">🇧🇯 Bénin</div>
+        <div class="flag-pill">🇳🇴 NTNU Norvège</div>
+        <div class="flag-pill">🇧🇪 UNamur Belgique</div>
+        <div class="flag-pill">🇯🇵 KIC Japon</div>
+        <div class="flag-pill">🇩🇪 TU Darmstadt</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="photo-wrap">
+        <div class="photo-ring"></div>
+        <img src="em1.jpg" alt="Emmanuel Agossou" class="hero-photo"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="hero-photo-fb">EA</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-lbl fr">Publications</div>
+          <div class="stat-lbl en">Publications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4+</div>
+          <div class="stat-lbl fr">Ans PhD</div>
+          <div class="stat-lbl en">PhD Years</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-lbl fr">Continents</div>
+          <div class="stat-lbl en">Continents</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10+</div>
+          <div class="stat-lbl fr">Ans d'Exp.</div>
+          <div class="stat-lbl en">Yrs. Exp.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PARCOURS -->
+<div class="section-wrap alt" id="parcours">
+  <div class="section">
+    <div class="section-label">
+      <span class="fr">Parcours</span><span class="en">Journey</span>
+    </div>
+    <h2 class="section-title">
+      <span class="fr">Parcours Académique<br>&amp; Professionnel</span>
+      <span class="en">Academic &amp;<br>Professional Journey</span>
+    </h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2021 – <span class="fr">présent</span><span class="en">present</span></div>
+        <div class="tl-role fr">Doctorant en IA &amp; Imagerie Médicale</div>
+        <div class="tl-role en">PhD Candidate — AI &amp; Medical Imaging</div>
+        <div class="tl-org">🇳🇴 NTNU — Norwegian University of Science and Technology, Gjøvik · ColourLab</div>
+        <div class="tl-desc fr">Recherches sur la détection et la segmentation de pathologies dans les images d'endoscopie capsulaire (WCE) via des modèles Deep Learning semi-supervisés. Séjour de recherche à la TU Darmstadt (Allemagne).</div>
+        <div class="tl-desc en">Research on pathology detection and segmentation in capsule endoscopy (WCE) images using semi-supervised deep learning. Research visit at TU Darmstadt (Germany).</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2019 – 2021</div>
+        <div class="tl-role fr">Master en Systèmes d'Information</div>
+        <div class="tl-role en">Master's in Information Systems</div>
+        <div class="tl-org">🇯🇵 Kobe Institute of Computing (KIC), Japan</div>
+        <div class="tl-desc fr">Spécialisation en technologies des systèmes d'information. Obtenu avec distinction.</div>
+        <div class="tl-desc en">Specialization in information systems technologies. Graduated with distinction.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2017 – 2019</div>
+        <div class="tl-role fr">Master en Informatique (avec Distinction)</div>
+        <div class="tl-role en">Master's in Computer Science (with Distinction)</div>
+        <div class="tl-org">🇧🇪 Université de Namur (UNamur), Belgium</div>
+        <div class="tl-desc fr">Diplôme obtenu avec distinction. Approfondissement en génie logiciel et systèmes informatiques.</div>
+        <div class="tl-desc en">Graduated with distinction. Focus on software engineering and computer systems.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2015 – 2018</div>
+        <div class="tl-role fr">Analyste &amp; Concepteur de Systèmes Informatiques</div>
+        <div class="tl-role en">Systems Analyst &amp; IT Designer</div>
+        <div class="tl-org">🇧🇯 Ministère National de la Défense, Bénin</div>
+        <div class="tl-desc fr">Conception et déploiement de systèmes informatiques critiques pour la défense nationale béninoise.</div>
+        <div class="tl-desc en">Design and deployment of critical IT systems for national defense of Benin.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2012 – 2015</div>
+        <div class="tl-role fr">Développeur, Consultant &amp; Chargé de cours</div>
+        <div class="tl-role en">Developer, Consultant &amp; Lecturer</div>
+        <div class="tl-org">🇧🇯 Secteurs privé &amp; public · Cotonou, Bénin</div>
+        <div class="tl-desc fr">Développement logiciel, conseil et enseignement à temps partiel dans des universités privées de Cotonou.</div>
+        <div class="tl-desc en">Software development, consulting, and part-time teaching at private universities in Cotonou.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2011</div>
+        <div class="tl-role fr">Diplôme d'Ingénieur en Informatique &amp; Télécommunications</div>
+        <div class="tl-role en">Engineering Degree — CS &amp; Telecommunications</div>
+        <div class="tl-org">🇧🇯 École Polytechnique d'Abomey-Calavi (EPAC / UAC), Bénin</div>
+        <div class="tl-desc fr">Formation d'ingénieur obtenue avec mention. Réseaux, systèmes embarqués et développement logiciel.</div>
+        <div class="tl-desc en">Engineering degree with honors. Networks, embedded systems and software development.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ EXPERTISE -->
+<div class="section-wrap" id="expertise">
+  <div class="section">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">
+      <span class="fr">Domaines d'Expertise</span>
+      <span class="en">Areas of Expertise</span>
+    </h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🧠</div>
+        <div class="skill-name fr">Deep Learning &amp; IA</div>
+        <div class="skill-name en">Deep Learning &amp; AI</div>
+        <div class="skill-desc fr">Conception de modèles CNN, transformers et architectures semi-supervisées pour la détection et la segmentation d'images médicales.</div>
+        <div class="skill-desc en">CNN, transformer, and semi-supervised architectures for medical image detection and segmentation tasks.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔬</div>
+        <div class="skill-name fr">Imagerie Médicale</div>
+        <div class="skill-name en">Medical Imaging</div>
+        <div class="skill-desc fr">Analyse d'images d'endoscopie capsulaire (WCE). Détection et segmentation de pathologies par bounding boxes et masques.</div>
+        <div class="skill-desc en">Capsule endoscopy (WCE) image analysis. Pathology detection and segmentation using bounding boxes and masks.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name fr">Science des Couleurs</div>
+        <div class="skill-name en">Colour Science</div>
+        <div class="skill-desc fr">Recherches au ColourLab sur l'impact de la correction colorimétrique sur la qualité des modèles d'IA médicale.</div>
+        <div class="skill-desc en">Research at NTNU's ColourLab on the impact of colour correction on medical AI model performance.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name fr">Développement Logiciel</div>
+        <div class="skill-name en">Software Development</div>
+        <div class="skill-desc fr">Analyse, conception et développement d'applications complexes (web, systèmes distribués, IoT, embarqué).</div>
+        <div class="skill-desc en">Analysis, design and development of complex applications — web, distributed systems, IoT, embedded.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name fr">Systèmes d'Information</div>
+        <div class="skill-name en">Information Systems</div>
+        <div class="skill-desc fr">Architecture et optimisation de SI dans les secteurs public, privé et médical. Expérience multi-nationale et multi-culturelle.</div>
+        <div class="skill-desc en">Architecture and optimization of IS in public, private, and medical sectors. Multi-national experience.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌍</div>
+        <div class="skill-name fr">IoT &amp; Agriculture Intelligente</div>
+        <div class="skill-name en">IoT &amp; Smart Agriculture</div>
+        <div class="skill-desc fr">Développement de systèmes IoT+IA pour l'aquaculture intelligente, déployés avec succès au Bénin (ACM GoodIT 2021).</div>
+        <div class="skill-desc en">IoT+AI systems for smart aquaculture, successfully deployed in Benin (ACM GoodIT 2021).</div>
+      </div>
+    </div>
+    <div class="tech-tags">
+      <span class="tech-tag">Python</span>
+      <span class="tech-tag">PyTorch</span>
+      <span class="tech-tag">TensorFlow</span>
+      <span class="tech-tag">YOLO</span>
+      <span class="tech-tag">Faster R-CNN</span>
+      <span class="tech-tag">Transformers</span>
+      <span class="tech-tag">Semi-Supervised Learning</span>
+      <span class="tech-tag">OpenCV</span>
+      <span class="tech-tag">Scikit-learn</span>
+      <span class="tech-tag">Docker</span>
+      <span class="tech-tag">Git</span>
+      <span class="tech-tag">Linux</span>
+      <span class="tech-tag">Java</span>
+      <span class="tech-tag">JavaScript</span>
+      <span class="tech-tag">IoT</span>
+      <span class="tech-tag">SQL</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ PUBLICATIONS -->
+<div class="section-wrap alt" id="publications">
+  <div class="section">
+    <div class="section-label">
+      <span class="fr">Travaux &amp; Publications</span>
+      <span class="en">Research &amp; Publications</span>
+    </div>
+    <h2 class="section-title">
+      <span class="fr">Publications Scientifiques</span>
+      <span class="en">Scientific Publications</span>
+    </h2>
+    <div class="pub-list">
+
+      <div class="pub-card">
+        <div class="pub-top">
+          <div class="pub-year">2025</div>
+          <div class="pub-badges">
+            <span class="pub-badge b-acm">ACM TOMM</span>
+            <span class="pub-badge b-rev">Under Review</span>
+          </div>
+        </div>
+        <div class="pub-title">Improving Pseudo-Labels Using Embeddings for Semi-Supervised Pathology Detection in Capsule Endoscopy</div>
+        <div class="pub-authors"><strong>Agossou B.E.</strong>, Pedersen M., Raja K., Vats A.</div>
+        <div class="pub-venue">ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM) — Under Review</div>
+        <div class="pub-desc fr">Amélioration des pseudo-labels guidée par les embeddings, entraînement par cohérence amélioré et évaluation comparative sur plusieurs jeux de données d'endoscopie capsulaire.</div>
+        <div class="pub-desc en">Embedding-guided pseudo-label refinement with improved consistency training and benchmark evaluation across multiple capsule endoscopy datasets.</div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-top">
+          <div class="pub-year">2025</div>
+          <div class="pub-badges">
+            <span class="pub-badge b-ieee">IEEE ICIP 2025</span>
+          </div>
+        </div>
+        <div class="pub-title">Improving Pseudo-Labels Using Domain Priors for Semi-Supervised Detection in Capsule Endoscopy</div>
+        <div class="pub-authors"><strong>Agossou B.E.</strong>, Pedersen M., Vats A., Raja K.</div>
+        <div class="pub-venue">IEEE International Conference on Image Processing (ICIP) 2025</div>
+        <div class="pub-desc fr">Augmentation basée sur les priors du domaine médical et amélioration des pseudo-labels pour la détection semi-supervisée en endoscopie capsulaire.</div>
+        <div class="pub-desc en">Domain-informed augmentation and pseudo-label improvement strategy for semi-supervised pathology detection in capsule endoscopy.</div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-top">
+          <div class="pub-year">2024</div>
+          <div class="pub-badges">
+            <span class="pub-badge b-icpr">ICPR 2024</span>
+          </div>
+        </div>
+        <div class="pub-title">Influence of Color Correction on Pathology Detection in Capsule Endoscopy</div>
+        <div class="pub-authors"><strong>Agossou B.E.</strong>, Pedersen M., Raja K., et al.</div>
+        <div class="pub-venue">International Conference on Pattern Recognition (ICPR) 2024</div>
+        <div class="pub-desc fr">Analyse systématique des corrections colorimétriques en endoscopie capsulaire et leur impact sur les performances des modèles CNN pour la détection de pathologies.</div>
+        <div class="pub-desc en">Systematic analysis of colour corrections in capsule endoscopy and their impact on CNN-based pathology detection model performance.</div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-top">
+          <div class="pub-year">2024</div>
+          <div class="pub-badges">
+            <span class="pub-badge b-pre">TechRxiv</span>
+          </div>
+        </div>
+        <div class="pub-title">Classification and Detection of Bleeding in Wireless Capsule Endoscopy</div>
+        <div class="pub-authors"><strong>Agossou B.E.</strong>, Pedersen M., Raja K., et al.</div>
+        <div class="pub-venue">TechRxiv — IEEE Preprint Server</div>
+        <div class="pub-desc fr">Système unifié pour la classification et la localisation des saignements en endoscopie capsulaire sans fil, utilisant des bounding boxes pour une détection précise.</div>
+        <div class="pub-desc en">Unified system for bleeding classification and localization in wireless capsule endoscopy using bounding boxes for precise detection.</div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-top">
+          <div class="pub-year">2021</div>
+          <div class="pub-badges">
+            <span class="pub-badge b-acm">ACM GoodIT</span>
+          </div>
+        </div>
+        <div class="pub-title">IoT &amp; AI Based System for Fish Farming: Case Study of Benin</div>
+        <div class="pub-authors"><strong>Agossou B.E.</strong>, Takahara T.</div>
+        <div class="pub-venue">ACM International Conference on Information Technology for Social Good (GoodIT) 2021</div>
+        <div class="pub-desc fr">Système hybride IoT+IA pour l'aquaculture intelligente avec déploiement réel au Bénin. Monitoring automatique des paramètres environnementaux pour la pisciculture.</div>
+        <div class="pub-desc en">Hybrid IoT+AI system for smart aquaculture with real-world deployment in Benin. Automated environmental monitoring for fish farming.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ GALLERY -->
+<div class="section-wrap" id="galerie">
+  <div class="section">
+    <div class="section-label">
+      <span class="fr">Galerie</span><span class="en">Gallery</span>
+    </div>
+    <h2 class="section-title">
+      <span class="fr">Photos &amp; Moments</span>
+      <span class="en">Photos &amp; Moments</span>
+    </h2>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" onclick="openLightbox('em1.jpg')">
+        <img src="em1.jpg" alt="Emmanuel Agossou" onerror="this.parentElement.style.background='#1a2540'">
+        <div class="gallery-overlay">
+          <div class="gallery-caption fr">Portrait</div>
+          <div class="gallery-caption en">Portrait</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox('em2.jpg')">
+        <img src="em2.jpg" alt="Emmanuel Agossou" onerror="this.parentElement.style.background='#1a3040'">
+        <div class="gallery-overlay">
+          <div class="gallery-caption fr">Recherche</div>
+          <div class="gallery-caption en">Research</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox('em3.jpg')">
+        <img src="em3.jpg" alt="Emmanuel Agossou" onerror="this.parentElement.style.background='#1a2a40'">
+        <div class="gallery-overlay">
+          <div class="gallery-caption fr">Conférence</div>
+          <div class="gallery-caption en">Conference</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox('em4.jpg')">
+        <img src="em4.jpg" alt="Emmanuel Agossou" onerror="this.parentElement.style.background='#202040'">
+        <div class="gallery-overlay">
+          <div class="gallery-caption fr">Campus NTNU</div>
+          <div class="gallery-caption en">NTNU Campus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ BLOG -->
+<div class="section-wrap alt" id="blog">
+  <div class="section">
+    <div class="section-label">Blog</div>
+    <h2 class="section-title">
+      <span class="fr">Articles &amp; Réflexions</span>
+      <span class="en">Articles &amp; Insights</span>
+    </h2>
+    <div class="blog-grid">
+
+      <div class="blog-card">
+        <div class="blog-header bh1">🧬</div>
+        <div class="blog-body">
+          <div class="blog-cat fr">IA Médicale</div>
+          <div class="blog-cat en">Medical AI</div>
+          <div class="blog-title fr">Apprentissage semi-supervisé : quand l'IA apprend avec peu de données annotées</div>
+          <div class="blog-title en">Semi-Supervised Learning: Teaching AI With Scarce Labeled Data</div>
+          <div class="blog-excerpt fr">Les données médicales annotées sont rares et coûteuses. L'apprentissage semi-supervisé permet d'exploiter les données non étiquetées pour améliorer drastiquement la détection de pathologies...</div>
+          <div class="blog-excerpt en">Annotated medical data is scarce and expensive. Semi-supervised learning harnesses unlabeled data to dramatically improve pathology detection models...</div>
+          <div class="blog-footer">
+            <span class="blog-date">Mars 2025</span>
+            <a href="#" class="blog-more"><span class="fr">Lire</span><span class="en">Read</span> →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-header bh2">🎨</div>
+        <div class="blog-body">
+          <div class="blog-cat fr">Science des Couleurs</div>
+          <div class="blog-cat en">Colour Science</div>
+          <div class="blog-title fr">La couleur en endoscopie : plus qu'une question d'esthétique</div>
+          <div class="blog-title en">Colour in Endoscopy: More Than Just Aesthetics</div>
+          <div class="blog-excerpt fr">La correction colorimétrique peut influencer significativement la performance des modèles d'IA. Retour sur nos recherches au ColourLab de la NTNU en Norvège...</div>
+          <div class="blog-excerpt en">Colour correction can significantly influence AI model performance in medical imaging. Insights from our research at NTNU's ColourLab in Norway...</div>
+          <div class="blog-footer">
+            <span class="blog-date">Jan. 2025</span>
+            <a href="#" class="blog-more"><span class="fr">Lire</span><span class="en">Read</span> →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-header bh3">🌍</div>
+        <div class="blog-body">
+          <div class="blog-cat fr">Technologie &amp; Afrique</div>
+          <div class="blog-cat en">Technology &amp; Africa</div>
+          <div class="blog-title fr">L'IA au service de l'aquaculture africaine : retour d'expérience au Bénin</div>
+          <div class="blog-title en">AI for African Aquaculture: Lessons Learned in Benin</div>
+          <div class="blog-excerpt fr">Comment un système IoT+IA peut transformer la pisciculture locale. Retour sur la conception, le déploiement et les défis rencontrés sur le terrain au Bénin...</div>
+          <div class="blog-excerpt en">How an IoT+AI system can transform local fish farming. Design, deployment, and real-world challenges encountered in Benin...</div>
+          <div class="blog-footer">
+            <span class="blog-date">Nov. 2024</span>
+            <a href="#" class="blog-more"><span class="fr">Lire</span><span class="en">Read</span> →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ CONTACT -->
+<div class="section-wrap" id="contact">
+  <div class="section">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">
+      <span class="fr">Collaborons Ensemble</span>
+      <span class="en">Let's Collaborate</span>
+    </h2>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="ci-icon">📧</div>
+          <div>
+            <div class="ci-lbl fr">Email institutionnel</div>
+            <div class="ci-lbl en">Institutional Email</div>
+            <div class="ci-val">bidossessi.e.agossou@ntnu.no</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-lbl fr">Localisation</div>
+            <div class="ci-lbl en">Location</div>
+            <div class="ci-val">Gjøvik, Norvège · NTNU ColourLab</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="ci-icon">🔗</div>
+          <div>
+            <div class="ci-lbl">LinkedIn</div>
+            <div class="ci-val">linkedin.com/in/emmanuel-agossou</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="ci-icon">🌍</div>
+          <div>
+            <div class="ci-lbl fr">Origine</div>
+            <div class="ci-lbl en">Origin</div>
+            <div class="ci-val">Cotonou, Bénin 🇧🇯</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-title fr">Envoyer un Message</div>
+        <div class="form-title en">Send a Message</div>
+        <div class="fg">
+          <label class="fr">Nom</label><label class="en">Name</label>
+          <input type="text" placeholder="Votre nom / Your name">
+        </div>
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" placeholder="votre@email.com">
+        </div>
+        <div class="fg">
+          <label class="fr">Sujet</label><label class="en">Subject</label>
+          <input type="text" placeholder="Collaboration, PhD, Consulting...">
+        </div>
+        <div class="fg">
+          <label>Message</label>
+          <textarea placeholder="Votre message... / Your message..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleForm(this)">
+          <span class="fr">Envoyer le message →</span>
+          <span class="en">Send Message →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FOOTER -->
+<footer>
+  <div>
+    <div class="footer-name">Emmanuel <span>Agossou</span></div>
+    <div class="footer-sub fr">Doctorant · NTNU ColourLab · Gjøvik, Norvège</div>
+    <div class="footer-sub en">PhD Candidate · NTNU ColourLab · Gjøvik, Norway</div>
+  </div>
+  <div class="footer-r">
+    <div>© 2025 Emmanuel Agossou</div>
+    <div style="margin-top:4px;font-size:.72rem">
+      <span class="fr">Tous droits réservés</span>
+      <span class="en">All rights reserved</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== SCROLL PROGRESS =====
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+// ===== TYPEWRITER =====
+const roles = {
+  fr: ['Deep Learning','Imagerie Médicale','Endoscopie Capsulaire','Science des Données'],
+  en: ['Deep Learning','Medical Imaging','Capsule Endoscopy','Data Science']
+};
+let rIdx = 0, cIdx = 0, del = false;
+const el = document.getElementById('typedText');
+
+function type() {
+  const lang = document.documentElement.dataset.lang || 'fr';
+  const list = roles[lang];
+  const word = list[rIdx];
+  if (!del) {
+    el.textContent = word.slice(0, ++cIdx);
+    if (cIdx === word.length) { del = true; setTimeout(type, 1800); return; }
+  } else {
+    el.textContent = word.slice(0, --cIdx);
+    if (cIdx === 0) { del = false; rIdx = (rIdx + 1) % list.length; }
+  }
+  setTimeout(type, del ? 55 : 85);
+}
+type();
+
+// ===== LANGUAGE TOGGLE =====
+function toggleLang() {
+  const html = document.documentElement;
+  const btn  = document.getElementById('langBtn');
+  if (html.dataset.lang === 'fr') {
+    html.dataset.lang = 'en'; html.lang = 'en'; btn.textContent = 'FR';
+  } else {
+    html.dataset.lang = 'fr'; html.lang = 'fr'; btn.textContent = 'EN';
+  }
+  cIdx = 0; del = false; el.textContent = '';
+}
+
+// ===== MOBILE NAV =====
+let mobileOpen = false;
+function toggleMobile() {
+  mobileOpen = !mobileOpen;
+  document.getElementById('mobileDrawer').classList.toggle('open', mobileOpen);
+}
+function closeMobile() {
+  mobileOpen = false;
+  document.getElementById('mobileDrawer').classList.remove('open');
+}
+
+// ===== INTERSECTION OBSERVER =====
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      const d = +e.target.dataset.d || 0;
+      setTimeout(() => e.target.classList.add('vis'), d);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.tl-item,.skill-card,.pub-card,.blog-card,.reveal').forEach((el, i) => {
+  el.dataset.d = (i % 6) * 90;
+  io.observe(el);
+});
+
+// ===== LIGHTBOX =====
+function openLightbox(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.getElementById('lbClose').onclick = () => document.getElementById('lightbox').classList.remove('open');
+document.getElementById('lightbox').onclick = (e) => {
+  if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.remove('open');
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+});
+
+// ===== NAV ACTIVE HIGHLIGHT =====
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  document.querySelectorAll('section[id],[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 90) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--cyan)' : '';
+  });
+}, { passive: true });
+
+// ===== FORM =====
+function handleForm(btn) {
+  const lang = document.documentElement.dataset.lang;
+  btn.textContent = lang === 'fr' ? '✓ Message envoyé !' : '✓ Message sent!';
+  btn.style.background = 'linear-gradient(135deg, #00b08a, #00e5c8)';
+  setTimeout(() => {
+    btn.innerHTML = lang === 'fr'
+      ? '<span class="fr">Envoyer le message →</span><span class="en" style="display:none">Send Message →</span>'
+      : '<span class="fr" style="display:none">Envoyer le message →</span><span class="en">Send Message →</span>';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
